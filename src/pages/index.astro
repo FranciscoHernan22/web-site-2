@@ -14,11 +14,14 @@ const YOUTUBE_VIDEO_ID = "ID_DEL_VIDEO"; // ← lo que va después de "v=" en el
 // Carrusel "Mis clientes entrenando": fotos de tus clientes
 // Sube las fotos a /public/clientes/ con estos nombres o cambia los nombres aquí
 const clientes = [
-  { foto: "img/clientes/IMG_2170.PNG", texto: "Espalda" },
+  { foto: "img/clientes/IMG_2175.PNG", texto: "Espalda" },
   { foto: "img/clientes/IMG_2171.PNG", texto: "Pierna" },
   { foto: "img/clientes/IMG_2172.PNG", texto: "Técnica revisada" },
   { foto: "img/clientes/IMG_2173.PNG", texto: "Progreso real" },
   { foto: "img/clientes/IMG_2174.PNG", texto: "Desde cero" },
+  { foto: "img/clientes/IMG_2176.PNG", texto: "Desde cero" },
+  { foto: "img/clientes/IMG_2177.PNG", texto: "Desde cero" },
+
 ];
 
 const pasos = [
@@ -107,27 +110,63 @@ const appCapturas = [
             <i class="ti ti-volume text-xl"></i> <span>Escúchame</span>
           </button>
         </div>
-        <script is:inline>
-          (() => {
-            const video = document.getElementById("video-portada");
-            const boton = document.getElementById("boton-sonido");
-            if (!video || !boton) return;
-            boton.addEventListener("click", () => {
-              if (video.muted) {
-                video.currentTime = 0;   // empieza desde el inicio al activar el sonido
-                video.muted = false;
-                video.play();
-                boton.classList.remove("animate-pulse");
-                boton.innerHTML = '<i class="ti ti-volume-off text-xl"></i> <span>Silenciar</span>';
-                boton.setAttribute("aria-label", "Silenciar video");
-              } else {
-                video.muted = true;
-                boton.innerHTML = '<i class="ti ti-volume text-xl"></i> <span>Escúchame</span>';
-                boton.setAttribute("aria-label", "Activar sonido del video");
-              }
-            });
-          })();
-        </script>
+       <script is:inline>
+  (() => {
+    const c = document.getElementById("carrusel");
+    if (!c) return;
+
+    const INTERVALO = 3000; // milisegundos entre cada foto (3000 = 3 s)
+
+    const paso = () => {
+      const t = c.querySelector("figure");
+      return t ? t.offsetWidth + 16 : 300;
+    };
+
+    // Avanza o retrocede; al llegar al final regresa al inicio (y viceversa)
+    const mover = (dir) => {
+      const alFinal = c.scrollLeft + c.clientWidth >= c.scrollWidth - 5;
+      const alInicio = c.scrollLeft <= 5;
+      if (dir > 0 && alFinal) c.scrollTo({ left: 0, behavior: "smooth" });
+      else if (dir < 0 && alInicio) c.scrollTo({ left: c.scrollWidth, behavior: "smooth" });
+      else c.scrollBy({ left: paso() * dir, behavior: "smooth" });
+    };
+
+    let timer = null;
+    let visible = false;
+    let pausado = false;
+    const sinMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const detener = () => { clearInterval(timer); timer = null; };
+    const iniciar = () => {
+      detener();
+      if (sinMovimiento || !visible || pausado || document.hidden) return;
+      timer = setInterval(() => mover(1), INTERVALO);
+    };
+
+    // Flechas: mueven y reinician el conteo
+    document.querySelectorAll("[data-carrusel]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        mover(Number(btn.dataset.carrusel));
+        iniciar();
+      });
+    });
+
+    // Se pausa mientras pasas el mouse encima (computadora)
+    c.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { pausado = true; detener(); } });
+    c.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") { pausado = false; iniciar(); } });
+
+    // Se pausa mientras lo tocas o deslizas (celular)
+    c.addEventListener("touchstart", () => { pausado = true; detener(); }, { passive: true });
+    c.addEventListener("touchend", () => { pausado = false; iniciar(); }, { passive: true });
+
+    // Solo corre cuando el carrusel está en pantalla y la pestaña está activa
+    new IntersectionObserver(([entrada]) => {
+      visible = entrada.isIntersecting;
+      iniciar();
+    }, { threshold: 0.3 }).observe(c);
+    document.addEventListener("visibilitychange", iniciar);
+  })();
+</script>
       </div>
       <div class="md:order-1">
         <p class="font-cond uppercase tracking-[0.3em] text-gold-dark text-sm mb-4">Francisco Cortez · Entrenador personal · Los Cabos</p>
