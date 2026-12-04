@@ -6,8 +6,10 @@ const WHATSAPP = "526242404890"; // 52 = México + tu número
 const wa = (msg: string) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
 
 const INSTAGRAM = "https://www.instagram.com/fh.performance.gym";
-const FACEBOOK = "#"; // ← pega aquí el link de tu página de Facebook
-const TIKTOK = "#";   // ← pega aquí el link de tu TikTok
+const FACEBOOK = "https://www.facebook.com/profile.php?id=61594015648679"; // ← pega aquí el link de tu página de Facebook
+const TIKTOK = "https://www.tiktok.com/@fhperformancegym";   // ← pega aquí el link de tu TikTok
+const YOUTUBE = "https://www.youtube.com/@FHperformanceGym";   // ← pega aquí el link de tu TikTok
+
 
 // Carrusel "Mis clientes entrenando": fotos de tus clientes
 // Sube las fotos a /public/clientes/ con estos nombres o cambia los nombres aquí
@@ -564,8 +566,10 @@ const appCapturas = [
         <div class="flex gap-3 mt-6">
           <a href={INSTAGRAM} target="_blank" rel="noopener" aria-label="Instagram" class="w-11 h-11 grid place-items-center rounded-full border border-border text-ink hover:border-gold hover:text-gold-dark transition"><i class="ti ti-brand-instagram text-xl"></i></a>
           <a href={FACEBOOK} target="_blank" rel="noopener" aria-label="Facebook" class="w-11 h-11 grid place-items-center rounded-full border border-border text-ink hover:border-gold hover:text-gold-dark transition"><i class="ti ti-brand-facebook text-xl"></i></a>
-          <a href={TIKTOK} target="_blank" rel="noopener" aria-label="TikTok" class="w-11 h-11 grid place-items-center rounded-full border border-border text-ink hover:border-gold hover:text-gold-dark transition"><i class="ti ti-brand-tiktok text-xl"></i></a>        </div>
-      </div>
+          <a href={TIKTOK} target="_blank" rel="noopener" aria-label="TikTok" class="w-11 h-11 grid place-items-center rounded-full border border-border text-ink hover:border-gold hover:text-gold-dark transition"><i class="ti ti-brand-tiktok text-xl"></i></a>        
+          <a href={YOUTUBE} target="_blank" rel="noopener" aria-label="YouTube" class="w-11 h-11 grid place-items-center rounded-full border border-border text-ink hover:border-gold hover:text-gold-dark transition"><i class="ti ti-brand-youtube text-xl"></i></a>        </div>
+
+        </div>
       <iframe
         title="Mapa: Pro 24-7, Patio Los Cabos"
         src="https://www.google.com/maps?q=Pro+24-7+Patio+Los+Cabos&output=embed"
