@@ -11,14 +11,14 @@ const TIKTOK = "#";   // ← pega aquí el link de tu TikTok
 const YOUTUBE = "#";  // ← pega aquí el link de tu canal de YouTube
 const YOUTUBE_VIDEO_ID = "ID_DEL_VIDEO"; // ← lo que va después de "v=" en el link del video (ej. youtube.com/watch?v=ABC123 → "ABC123")
 
-// Carrusel "Mis clientes entrenando": mezcla videos cortos (.mp4) y fotos (.jpg)
-// Sube los archivos a /public/clientes/ con estos nombres o cambia los nombres aquí
+// Carrusel "Mis clientes entrenando": fotos de tus clientes
+// Sube las fotos a /public/clientes/ con estos nombres o cambia los nombres aquí
 const clientes = [
-  { tipo: "video", src: "/clientes/espalda.mp4", texto: "Espalda" },
-  { tipo: "video", src: "/clientes/pierna.mp4", texto: "Pierna" },
-  { tipo: "foto", src: "/clientes/cliente-3.jpg", texto: "Técnica revisada" },
-  { tipo: "video", src: "/clientes/cliente-4.mp4", texto: "Progreso real" },
-  { tipo: "foto", src: "/clientes/cliente-5.jpg", texto: "Desde cero" },
+  { foto: "img/clientes/IMG_2170.PNG", texto: "Espalda" },
+  { foto: "img/clientes/IMG_2171.PNG", texto: "Pierna" },
+  { foto: "img/clientes/IMG_2172.PNG", texto: "Técnica revisada" },
+  { foto: "img/clientes/IMG_2173.PNG", texto: "Progreso real" },
+  { foto: "img/clientes/IMG_2174.PNG", texto: "Desde cero" },
 ];
 
 const pasos = [
@@ -201,12 +201,8 @@ const appCapturas = [
 
       <div id="carrusel" class="no-scrollbar mt-10 flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth px-5 md:px-[max(1.25rem,calc((100vw-72rem)/2+1.25rem))]">
         {clientes.map((c) => (
-          <figure class="snap-start shrink-0 w-[70%] sm:w-[40%] md:w-[28%] lg:w-[23%] relative rounded-3xl overflow-hidden bg-surface aspect-[9/16] shadow-lg shadow-black/10">
-            {c.tipo === "video" ? (
-              <video src={c.src} class="w-full h-full object-cover" autoplay muted loop playsinline preload="metadata"></video>
-            ) : (
-              <img src={c.src} alt={`Cliente entrenando: ${c.texto}`} class="w-full h-full object-cover" loading="lazy" />
-            )}
+          <figure class="snap-start shrink-0 w-[75%] sm:w-[45%] md:w-[30%] lg:w-[24%] relative rounded-3xl overflow-hidden bg-surface aspect-[4/5] shadow-lg shadow-black/10">
+            <img src={c.foto} alt={`Cliente entrenando: ${c.texto}`} class="w-full h-full object-cover" loading="lazy" />
             <figcaption class="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-black/70 to-transparent font-cond font-semibold uppercase tracking-wider text-white">
               {c.texto}
             </figcaption>
