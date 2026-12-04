@@ -1,6 +1,9 @@
 ---
-interface Props { title?: string; }
-const { title = "FH Performance · Asesoría profesional en entrenamiento y salud" } = Astro.props;
+interface Props { title?: string; description?: string; }
+const {
+  title = "FH Performance · Entrenador personal en Los Cabos | Francisco Cortez",
+  description = "Entrenador personal en Los Cabos. Asesoría presencial en Pro 24-7, Patio Los Cabos, y asesoría online. Reviso tu técnica en video y registro tu progreso en mi app. Menos grasa, más músculo.",
+} = Astro.props;
 ---
 <!doctype html>
 <html lang="es">
@@ -8,13 +11,41 @@ const { title = "FH Performance · Asesoría profesional en entrenamiento y salu
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="theme-color" content="#ffffff" />
+
+  <!-- Vista previa al compartir en WhatsApp, Facebook e Instagram -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content="/img/og.jpg" />
+  <meta property="og:locale" content="es_MX" />
+
+  <!-- SEO local: le dice a Google qué negocio es y dónde está -->
+  <script is:inline type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "HealthAndBeautyBusiness",
+    "name": "FH Performance – Francisco Cortez Jiménez, Entrenador personal",
+    "description": description,
+    "telephone": "+52 624 240 4890",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Pro 24-7, Patio Los Cabos",
+      "addressLocality": "San José del Cabo",
+      "addressRegion": "Baja California Sur",
+      "addressCountry": "MX"
+    },
+    "areaServed": ["Los Cabos", "San José del Cabo", "Cabo San Lucas"],
+    "sameAs": ["https://www.instagram.com/fh.performance.gym"]
+  })} />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" rel="stylesheet" />
   <style is:global>@import "../styles/global.css";</style>
 </head>
-<body style="background:#080808; color:#e5e5e5; margin:0;">
+<body class="bg-bg text-ink font-body antialiased m-0">
   <slot />
 </body>
 </html>
