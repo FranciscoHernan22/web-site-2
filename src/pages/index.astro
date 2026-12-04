@@ -8,8 +8,6 @@ const wa = (msg: string) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent
 const INSTAGRAM = "https://www.instagram.com/fh.performance.gym";
 const FACEBOOK = "#"; // ← pega aquí el link de tu página de Facebook
 const TIKTOK = "#";   // ← pega aquí el link de tu TikTok
-const YOUTUBE = "#";  // ← pega aquí el link de tu canal de YouTube
-const YOUTUBE_VIDEO_ID = "ID_DEL_VIDEO"; // ← lo que va después de "v=" en el link del video (ej. youtube.com/watch?v=ABC123 → "ABC123")
 
 // Carrusel "Mis clientes entrenando": fotos de tus clientes
 // Sube las fotos a /public/clientes/ con estos nombres o cambia los nombres aquí
@@ -72,9 +70,41 @@ const testimonios = [
 
 const faqs = [
   { p: "¿Sirve si nunca he entrenado?", r: "Sí. Empiezas desde tu nivel y avanzamos paso a paso." },
-  { p: "¿Qué diferencia hay entre presencial y online?", r: "En presencial entrenamos juntos en el gym. En online entrenas a tu hora, me mandas tus videos por la app y yo los reviso. El presencial lo recomiendo cuando no tienes idea o crees que entrenas mal y el online cuando ya tienes mas experiencia pero igual quieres mejorar a salir del estancamiento." },
-  { p: "¿Necesito membresía del gym?", r: "si, son 1,400 de la mienbresia del gym es individual al entrenamiento personalizado" },
+  { p: "¿Qué diferencia hay entre presencial y online?", r: "En presencial entrenamos juntos en el gym. En online entrenas a tu hora, me mandas tus videos por la app y yo los reviso. El presencial lo recomiendo si no sabes por dónde empezar o crees que entrenas mal; el online, si ya tienes experiencia pero quieres mejorar y salir del estancamiento." },
+  { p: "¿Necesito membresía del gym?", r: "Sí. La membresía del gym cuesta $1,400 MXN y se paga aparte del entrenamiento personalizado." },
   { p: "¿Cuánto tarda la revisión de mis videos?", r: "Puede ser en tiempo real o en menos de un par de horas." },
+];
+
+// Fotos al lado de las secciones (súbelas a /public/img/ y cambia la ruta aquí)
+// Por ahora usan fotos de tus clientes para que no se vea vacío
+const FOTO_BENEFICIOS = "/img/clientes/IMG_2173.PNG";
+const FOTO_PRESENCIAL = "/img/clientes/IMG_2172.PNG";
+const FOTO_ONLINE = "/img/clientes/IMG_2176.PNG";
+
+// Sección "Beneficios del entrenamiento de pesas"
+const beneficios = [
+  { icon: "ti-bone", titulo: "Huesos más densos", texto: "Las pesas fortalecen tus huesos y te protegen con los años." },
+  { icon: "ti-barbell", titulo: "Músculos más fuertes", texto: "Rindes más en el gym y en tu día a día." },
+  { icon: "ti-trending-up", titulo: "Más masa muscular", texto: "Mejor figura y un cuerpo que gasta más energía." },
+  { icon: "ti-bolt", titulo: "Más fuerza", texto: "Cada mes levantas más que el anterior." },
+  { icon: "ti-shield-check", titulo: "Entrenas a la segura", texto: "Con buena técnica cuidas tus articulaciones y evitas lesiones." },
+  { icon: "ti-clock", titulo: "Resultados sin perder tiempo", texto: "Cada sesión tiene un propósito. Nada de relleno." },
+];
+
+// Sección "Asesoría presencial"
+const presencial = [
+  { icon: "ti-school", titulo: "Aprendes la técnica correcta", texto: "Te enseño a hacer cada ejercicio bien: es lo más importante cuando empiezas." },
+  { icon: "ti-stairs-up", titulo: "Cada mes suma", texto: "Llevamos progresiones. El siguiente mes tu cuerpo tiene más capacidad y el entrenamiento cambia contigo. No es solo otro mes más en el gym." },
+  { icon: "ti-calendar-time", titulo: "Se adapta a tu agenda", texto: "Mis clientes tienen trabajo y familia. Si un día tienes poco tiempo, acorto la sesión sin perder el impacto." },
+  { icon: "ti-target-arrow", titulo: "3 o 4 días son suficientes", texto: "Si solo puedes 3 o 4 días, armo el plan para trabajar todos tus músculos y ver grandes resultados." },
+];
+
+// Sección "Asesoría online"
+const online = [
+  { icon: "ti-device-mobile", titulo: "Planifico tu entrenamiento", texto: "Lo cargo en mi app: sabes exactamente qué hacer cada día." },
+  { icon: "ti-notebook", titulo: "Registras tus pesos", texto: "Así veo tu progreso y ajusto el plan." },
+  { icon: "ti-video", titulo: "Me mandas tus videos", texto: "De los ejercicios que te pida y de los que no te sientas seguro." },
+  { icon: "ti-message-circle", titulo: "Te corrijo", texto: "Te explico tus errores y cómo mejorarlos." },
 ];
 
 const appCapturas = [
@@ -168,6 +198,64 @@ const appCapturas = [
         </p>
         <p class="mt-4 text-muted">No es un PDF: no entrenas solo.</p>
         </div>
+      </div>
+    </section>
+
+    <!-- BENEFICIOS DE LAS PESAS ───────────────────── -->
+    <section id="beneficios" class="max-w-6xl mx-auto px-5 py-20">
+      <div class="grid gap-10 lg:grid-cols-5 items-start">
+        <!-- Texto (izquierda) -->
+        <div class="lg:col-span-3">
+          <p class="font-cond uppercase tracking-[0.3em] text-gold-dark text-sm">Por qué pesas</p>
+          <h2 class="font-display text-5xl md:text-6xl text-ink mt-2">Lo que las pesas <span class="text-gold-dark">hacen por ti</span></h2>
+          <div class="mt-10 grid gap-4 sm:grid-cols-2">
+            {beneficios.map((b) => (
+              <div class="bg-surface border border-border rounded-2xl p-6 hover:border-gold/50 transition">
+                <i class={`ti ${b.icon} text-3xl text-gold-dark`}></i>
+                <h3 class="font-cond font-bold uppercase text-xl text-ink mt-4">{b.titulo}</h3>
+                <p class="text-muted mt-1">{b.texto}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+        <!-- Foto (derecha) -->
+        <div class="lg:col-span-2 lg:sticky lg:top-24 relative max-w-sm mx-auto w-full">
+          <div class="absolute -inset-3 rounded-[2rem] bg-gold/30 rotate-2"></div>
+          <img src={FOTO_BENEFICIOS} alt="Cliente entrenando con pesas" class="relative w-full aspect-[4/5] object-cover rounded-[2rem] shadow-xl shadow-black/15" loading="lazy" />
+        </div>
+      </div>
+
+      <!-- Bajar de peso -->
+      <div class="mt-12 bg-surface-2 border border-line rounded-3xl p-8 md:p-12 grid gap-10 md:grid-cols-2 items-center">
+        <div>
+          <p class="font-cond uppercase tracking-[0.3em] text-gold-dark text-sm">¿Quieres bajar de peso?</p>
+          <h3 class="font-display text-4xl md:text-5xl text-ink mt-2 leading-none">Dieta y cardio <span class="text-gold-dark">no bastan</span></h3>
+          <p class="mt-6 text-ink-soft">
+            Para bajar grasa necesitas un gasto calórico mayor, y eso no te lo da una rutina de pesas sencilla. Te lo da un <strong class="text-ink">entrenamiento de alta intensidad</strong>.
+          </p>
+          <p class="mt-4 text-ink-soft">
+            La alta intensidad no se logra el primer día: se construye mes con mes, conforme mejoran tu técnica y tu fuerza. Bien planificada, no es difícil.
+          </p>
+          <p class="mt-4 text-muted">
+            Sin asesoría puedes pasar años en el gym sin ver cambios y terminar creyendo que solo se logra con anabólicos o viviendo en el gym. Mis clientes ven cambios en menos de 3 meses, con agendas apretadas.
+          </p>
+        </div>
+        <ol class="space-y-3">
+          {[
+            { n: "01", t: "Técnica", d: "Aprendes a moverte bien." },
+            { n: "02", t: "Fuerza", d: "Mes con mes levantas más." },
+            { n: "03", t: "Intensidad", d: "Entrenas más duro, con seguridad." },
+            { n: "04", t: "Más gasto calórico", d: "Más músculo, menos grasa." },
+          ].map((s, i) => (
+            <li class={`flex items-center gap-4 bg-surface border rounded-2xl p-4 ${i === 3 ? "border-gold" : "border-border"}`}>
+              <span class="font-display text-3xl text-gold-dark w-10 shrink-0">{s.n}</span>
+              <div>
+                <p class="font-cond font-bold uppercase text-lg text-ink leading-tight">{s.t}</p>
+                <p class="text-muted text-sm">{s.d}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
 
@@ -273,6 +361,92 @@ const appCapturas = [
       })();
     </script>
 
+    <!-- ASESORÍA PRESENCIAL ───────────────────────── -->
+    <section id="presencial" class="bg-surface-2 border-y border-line">
+      <div class="max-w-6xl mx-auto px-5 py-20">
+        <div class="grid gap-10 lg:grid-cols-5 items-start">
+          <!-- Foto (izquierda) -->
+          <div class="lg:col-span-2 lg:sticky lg:top-24 relative max-w-sm mx-auto w-full order-2 lg:order-1">
+            <div class="absolute -inset-3 rounded-[2rem] bg-gold/30 -rotate-2"></div>
+            <img src={FOTO_PRESENCIAL} alt="Entrenamiento presencial en Pro 24-7, Patio Los Cabos" class="relative w-full aspect-[4/5] object-cover rounded-[2rem] shadow-xl shadow-black/15" loading="lazy" />
+          </div>
+          <!-- Texto (derecha) -->
+          <div class="lg:col-span-3 order-1 lg:order-2">
+            <p class="font-cond uppercase tracking-[0.3em] text-gold-dark text-sm">Asesoría presencial</p>
+            <h2 class="font-display text-5xl md:text-6xl text-ink mt-2 leading-none">Aprende a entrenar bien <span class="text-gold-dark">desde el primer día</span></h2>
+            <p class="mt-6 text-lg text-ink-soft">
+              Entrenamos juntos en Pro 24-7. Estoy contigo en cada serie, corrigiéndote en el momento, con un plan hecho a tu medida.
+            </p>
+            <div class="mt-8 grid gap-4">
+              {presencial.map((p) => (
+                <div class="bg-surface border border-border rounded-2xl p-6 flex gap-4">
+                  <i class={`ti ${p.icon} text-3xl text-gold-dark shrink-0`}></i>
+                  <div>
+                    <h3 class="font-cond font-bold uppercase text-xl text-ink">{p.titulo}</h3>
+                    <p class="text-muted mt-1">{p.texto}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 grid gap-4 md:grid-cols-3">
+          <div class="md:col-span-2 bg-surface border-2 border-gold rounded-2xl p-6 md:p-8">
+            <p class="font-cond font-bold uppercase tracking-wider text-gold-dark">Mito</p>
+            <h3 class="font-display text-3xl md:text-4xl text-ink mt-1">“El presencial es para después”</h3>
+            <p class="mt-3 text-ink-soft">
+              Al contrario: es al inicio cuando más lo necesitas. Si no sabes hacer un ejercicio, lo vas a hacer mal. Un video de YouTube o los consejos de un amigo no son lo mismo que alguien corrigiéndote en vivo.
+              <strong class="text-ink">Conmigo vienes a la segura, sin andar adivinando.</strong>
+            </p>
+          </div>
+          <div class="bg-ink text-white rounded-2xl p-6 md:p-8 flex flex-col justify-center">
+            <p class="font-display text-6xl text-gold leading-none">3 meses</p>
+            <p class="mt-3 text-white/80">y entrenas por tu cuenta, porque aprendiste a hacerlo bien.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ASESORÍA ONLINE ───────────────────────────── -->
+    <section id="online" class="max-w-6xl mx-auto px-5 py-20">
+      <div class="grid gap-10 lg:grid-cols-5 items-start">
+        <!-- Texto (izquierda) -->
+        <div class="lg:col-span-3">
+          <p class="font-cond uppercase tracking-[0.3em] text-gold-dark text-sm">Asesoría online</p>
+          <h2 class="font-display text-5xl md:text-6xl text-ink mt-2 leading-none">Entrena en tu gym, <span class="text-gold-dark">con mi plan y mi corrección</span></h2>
+          <p class="mt-6 text-lg text-ink-soft">
+            Ideal si no puedes entrenar en Pro 24-7. Es una modalidad que me gusta mucho porque te da más autonomía: aprendes a entrenar por tu cuenta, con mi guía.
+          </p>
+          <ol class="mt-8 grid gap-4 sm:grid-cols-2">
+            {online.map((o, i) => (
+              <li class="bg-surface border border-border rounded-2xl p-6 hover:border-gold/50 transition">
+                <div class="flex items-center justify-between">
+                  <i class={`ti ${o.icon} text-3xl text-gold-dark`}></i>
+                  <span class="font-display text-4xl text-faint">0{i + 1}</span>
+                </div>
+                <h3 class="font-cond font-bold uppercase text-xl text-ink mt-4">{o.titulo}</h3>
+                <p class="text-muted mt-1">{o.texto}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <!-- Foto (derecha) -->
+        <div class="lg:col-span-2 lg:sticky lg:top-24 relative max-w-sm mx-auto w-full">
+          <div class="absolute -inset-3 rounded-[2rem] bg-gold/30 rotate-2"></div>
+          <img src={FOTO_ONLINE} alt="Cliente entrenando con asesoría online" class="relative w-full aspect-[4/5] object-cover rounded-[2rem] shadow-xl shadow-black/15" loading="lazy" />
+        </div>
+      </div>
+
+      <div class="mt-6 flex gap-4 items-start bg-gold/15 border border-gold/50 rounded-2xl p-6">
+        <i class="ti ti-alert-triangle text-3xl text-gold-dark shrink-0"></i>
+        <p class="text-ink-soft">
+          <strong class="text-ink">Lo más importante del online es el video.</strong>
+          Si no hay un video que yo pueda revisar para decirte qué mejorar, el plan de entrenamiento no va a funcionar.
+        </p>
+      </div>
+    </section>
+
     <!-- 4. PLANES ──────────────────────────────────── -->
     <section id="planes" class="bg-surface-2 border-y border-line">
       <div class="max-w-5xl mx-auto px-5 py-20">
@@ -327,27 +501,6 @@ const appCapturas = [
       </div>
     </section>
 
-    <!-- YOUTUBE ──────────────────────────────────── -->
-    <section class="max-w-5xl mx-auto px-5 py-20">
-      <div class="text-center">
-        <p class="font-cond uppercase tracking-[0.3em] text-gold-dark text-sm">Aprende conmigo</p>
-        <h2 class="font-display text-5xl md:text-6xl text-ink mt-2">Mira cómo trabajo</h2>
-      </div>
-      <div class="mt-10 aspect-video rounded-3xl overflow-hidden shadow-xl shadow-black/15 bg-surface">
-        <iframe
-          class="w-full h-full"
-          src={`https://www.youtube-nocookie.com/embed/${YOUTUBE_VIDEO_ID}?rel=0`}
-          title="Video de FH Performance en YouTube"
-          loading="lazy"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen></iframe>
-      </div>
-      <div class="mt-6 text-center">
-        <a href={YOUTUBE} target="_blank" rel="noopener" class="inline-flex items-center gap-2 font-cond font-semibold uppercase tracking-wider text-ink-soft hover:text-[#FF0000] transition">
-          <i class="ti ti-brand-youtube text-2xl text-[#FF0000]"></i> Ver más videos en mi canal
-        </a>
-      </div>
-    </section>
 
     <!-- 6. TESTIMONIOS ─────────────────────────────── -->
     <section class="bg-surface-2 border-y border-line">
@@ -411,9 +564,7 @@ const appCapturas = [
         <div class="flex gap-3 mt-6">
           <a href={INSTAGRAM} target="_blank" rel="noopener" aria-label="Instagram" class="w-11 h-11 grid place-items-center rounded-full border border-border text-ink hover:border-gold hover:text-gold-dark transition"><i class="ti ti-brand-instagram text-xl"></i></a>
           <a href={FACEBOOK} target="_blank" rel="noopener" aria-label="Facebook" class="w-11 h-11 grid place-items-center rounded-full border border-border text-ink hover:border-gold hover:text-gold-dark transition"><i class="ti ti-brand-facebook text-xl"></i></a>
-          <a href={TIKTOK} target="_blank" rel="noopener" aria-label="TikTok" class="w-11 h-11 grid place-items-center rounded-full border border-border text-ink hover:border-gold hover:text-gold-dark transition"><i class="ti ti-brand-tiktok text-xl"></i></a>
-          <a href={YOUTUBE} target="_blank" rel="noopener" aria-label="YouTube" class="w-11 h-11 grid place-items-center rounded-full border border-border text-ink hover:border-[#FF0000] hover:text-[#FF0000] transition"><i class="ti ti-brand-youtube text-xl"></i></a>
-        </div>
+          <a href={TIKTOK} target="_blank" rel="noopener" aria-label="TikTok" class="w-11 h-11 grid place-items-center rounded-full border border-border text-ink hover:border-gold hover:text-gold-dark transition"><i class="ti ti-brand-tiktok text-xl"></i></a>        </div>
       </div>
       <iframe
         title="Mapa: Pro 24-7, Patio Los Cabos"
